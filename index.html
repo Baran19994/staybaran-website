@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renovierung &amp; 3D-Planung in Bochum – Wohnung, Haus, Gewerbe | StayBaran</title>
+<meta name="description" content="StayBaran plant Wohnungen, Häuser, Büros, Praxen und Läden in 3D, richtet sie ein und renoviert mit eigenen Handwerkern – in Bochum und im Ruhrgebiet. Visualisierungen und 3D-Rundgänge für Makler und Bauträger.">
+<link rel="canonical" href="https://staybaran.de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="StayBaran – Renovierung &amp; 3D-Planung in Bochum">
+<meta property="og:description" content="Planung, 3D-Visualisierung, Einrichtung und Renovierung aus einer Hand – mit eigenen Handwerkern.">
+<meta property="og:image" content="https://staybaran.de/img/og.jpg">
+<meta property="og:locale" content="de_DE">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"StayBaran","url":"https://staybaran.de/","logo":"https://staybaran.de/img/logo-original.png","image":"https://staybaran.de/img/og.jpg","telephone":"+49 151 68100050","email":"info@staybaran.de","address":{"@type":"PostalAddress","streetAddress":"ABC-Straße 5","postalCode":"44787","addressLocality":"Bochum","addressCountry":"DE"},"areaServed":["Bochum","Essen","Dortmund","Herne","Gelsenkirchen","Witten","Hattingen"]}</script>
+<meta name="theme-color" content="#04202f">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="stylesheet" href="css/style.css?v=52">
+<script type="importmap">{"imports":{"three":"./js/vendor/three/build/three.module.js","three/addons/":"./js/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="marke" viewBox="0 0 48 48"><path fill="currentColor" d="M24 4 4 20v24h14V30h12v14h14V20z"/></symbol>
+  <symbol id="pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="shell">
+    <a class="brand" href="#home"><img class="logo" src="img/logo-original.webp" alt="StayBaran" width="96" height="64"></a>
+    <nav aria-label="Hauptnavigation"><ul>
+      <li class="mit-menue"><a href="#leistungen" aria-haspopup="true">Leistungen</a>
+        <ul class="untermenue">
+          <li><a href="#zg-wohnung">Wohnung</a></li><li><a href="#zg-haus">Haus</a></li>
+          <li><a href="#zg-gewerbe">Büro, Praxis &amp; Laden</a></li><li><a href="#zg-makler">Makler &amp; Bauträger</a></li>
+        </ul></li>
+      <li><a href="#wohnung">3D-Wohnung</a></li><li><a href="#gewerke">Gewerke</a></li>
+      <li><a href="#pakete">Preise</a></li><li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+    <div class="rechts">
+      <div class="chip">Bochum <b id="uhr">–</b></div>
+      <a class="cta" href="#anfrage">Anfrage</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- 1) Hero: fotorealistischer Rundgang als Hintergrundvideo -->
+<section class="hero-video" id="home" aria-label="Fotorealistischer Rundgang durch eine geplante Wohnung">
+  <video id="hv" muted loop playsinline preload="metadata" poster="media/poster.jpg" aria-hidden="true"></video>
+  <div class="shell hv-text">
+    <h1>Sehen Sie Ihr neues Zuhause, bevor es gebaut ist.</h1>
+    <p>Wir planen es fotorealistisch in 3D, richten es ein und setzen es mit eigenen Handwerkern um. Aus einer Hand in Bochum und im Ruhrgebiet.</p>
+    <a class="pill accent" href="#anfrage">Kostenlose 3D-Vorschau <svg class="icon"><use href="#pfeil"/></svg></a>
+    <span class="hv-hinweis">3D-Visualisierung von StayBaran</span>
+  </div>
+  <button class="hv-knopf" id="hv-knopf" type="button" aria-label="Video pausieren" hidden><span aria-hidden="true">❚❚</span></button>
+</section>
+
+<!-- Zielgruppen: Wofür planen Sie? -->
+<section class="zielgruppen" id="leistungen"><div class="shell">
+  <h2 class="h2">Wofür planen Sie?</h2>
+  <div class="zg-tabs" role="tablist" aria-label="Zielgruppe wählen">
+    <button role="tab" id="tab-wohnung" aria-controls="zg-panel" aria-selected="true" data-zg="wohnung">Wohnung</button>
+    <button role="tab" id="tab-haus" aria-controls="zg-panel" aria-selected="false" data-zg="haus" tabindex="-1">Haus</button>
+    <button role="tab" id="tab-gewerbe" aria-controls="zg-panel" aria-selected="false" data-zg="gewerbe" tabindex="-1">Büro, Praxis &amp; Laden</button>
+    <button role="tab" id="tab-makler" aria-controls="zg-panel" aria-selected="false" data-zg="makler" tabindex="-1">Für Makler &amp; Bauträger</button>
+  </div>
+  <div class="zg-panel" id="zg-panel" role="tabpanel" aria-labelledby="tab-wohnung">
+    <div class="zg-bild" id="zg-bild"></div>
+    <div class="zg-text">
+      <h3 id="zg-titel"></h3>
+      <p id="zg-satz"></p>
+      <ul id="zg-nutzen"></ul>
+      <a class="pill accent" href="#anfrage" id="zg-button"></a>
+    </div>
+  </div>
+</div></section>
+<!-- 2) Wow-Moment: Vorher/Nachher -->
+<section class="wow"><div class="shell">
+  <h2 class="h2">Von der Skizze zum Gefühl, endlich anzukommen.</h2>
+  <p class="lead">Ziehen Sie den Regler. Links die Planungsskizze, rechts dieselbe Ansicht so, wie Ihr Zuhause aussehen wird.</p>
+<div class="vergleich reveal">
+      <img src="img/schieber_zuhause.webp" alt="Fotorealistische Visualisierung des fertig eingerichteten Wohnzimmers" width="1600" height="900">
+      <img class="vorher" id="vg-vorher" src="img/schieber_planung.webp" alt="Dieselbe Ansicht als Planungsskizze mit dunkelblauen Linien" width="1600" height="900">
+      <div class="griff" id="vg-griff"></div>
+      <span class="tag l">Planung</span><span class="tag r">Ihr Zuhause</span>
+      <input type="range" min="0" max="100" step="0.1" value="50" id="vg" aria-label="Vergleich verschieben">
+    </div>
+</div></section>
+<!-- Große eigene Renders, seitlich durchscrollbar -->
+<section class="galerie-gross" aria-label="Unsere Visualisierungen"><div class="shell">
+  <div class="g-kopf"><h2 class="h2">So sieht Ihre Wohnung aus, bevor wir anfangen.</h2><p class="lead">Alle Bilder sind eigene Visualisierungen aus unserem Beispielprojekt.</p></div>
+  <div class="streifen" tabindex="0" aria-label="Bilder nach rechts scrollen">
+    <figure><img src="img/raum_wohnzimmer.webp" alt="Fertig eingerichtetes Wohnzimmer im warmen Abendlicht" loading="lazy" width="1600" height="900"><figcaption>Wohnzimmer</figcaption></figure>
+    <figure><img src="img/raum_kueche_essen.webp" alt="Küche mit Essbereich, Esstisch aus Holz und Blick ins Grüne" loading="lazy" width="1600" height="900"><figcaption>Küche &amp; Essen</figcaption></figure>
+    <figure><img src="img/raum_wohnzimmer_sofa.webp" alt="Sofaecke im Wohnzimmer mit Kissen und Abendsonne" loading="lazy" width="1600" height="900"><figcaption>Sofaecke</figcaption></figure>
+    <figure><img src="img/raum_schlafzimmer.webp" alt="Schlafzimmer mit Doppelbett und warmem Licht" loading="lazy" width="1600" height="900"><figcaption>Schlafzimmer</figcaption></figure>
+    <figure><img src="img/raum_kinderzimmer.webp" alt="Kinderzimmer mit Bett, Teppich und Schreibtisch" loading="lazy" width="1600" height="900"><figcaption>Kinderzimmer</figcaption></figure>
+    <figure><img src="img/raum_bad.webp" alt="Bad mit Badewanne und hellen Fliesen" loading="lazy" width="1600" height="900"><figcaption>Bad</figcaption></figure>
+    <figure><img src="img/raum_bad_waschbecken.webp" alt="Waschtisch mit beleuchtetem Spiegel im Bad" loading="lazy" width="1600" height="900"><figcaption>Bad – Waschtisch</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 3) 3D-Wohnung mit Stil & Budget -->
+<section class="wohnung" id="wohnung"><div class="shell">
+  <div class="dark-card">
+    <div class="konfig">
+      <span class="eyebrow">Ihre Wohnung in 3D</span>
+      <h2>Stil wählen, Budget festlegen, Möbel antippen.</h2>
+      <p>Die Wohnung passt sich an: Farben und Möbel wechseln mit dem Stil, die Einkaufsliste rechnet mit.</p>
+      <div class="stile" role="group" aria-label="Einrichtungsstil">
+        <button type="button" data-stil="skandinavisch" aria-pressed="true">Skandinavisch</button>
+        <button type="button" data-stil="modern" aria-pressed="false">Modern</button>
+        <button type="button" data-stil="landhaus" aria-pressed="false">Landhaus</button>
+        <button type="button" data-stil="industrial" aria-pressed="false">Industrial</button>
+      </div>
+      <p class="stil-karte" id="stil-stimmung" aria-live="polite"></p>
+      <div class="budget"><label for="budget">Budget Möbel <output id="budget-out" for="budget">5.000 €</output></label>
+        <input type="range" id="budget" min="2000" max="10000" step="250" value="5000"></div>
+      <div>
+        <ul class="liste" id="liste"></ul>
+        <div class="summe"><span id="summe-status"></span><b id="summe">0 €</b></div>
+      </div>
+      <a class="pill accent" href="#anfrage" id="uebernehmen">Einrichtung + Umsetzung anfragen <svg class="icon"><use href="#pfeil"/></svg></a>
+      <p class="klein">Beispielprodukte und -preise. Echte Produkte folgen.</p>
+    </div>
+    <div class="buehne" id="buehne">
+      <div class="laden" id="laden">3D-Modell wird geladen …</div>
+      <div class="b-hinweis">Ziehen zum Drehen · Möbel antippen</div>
+      <div class="produkt" id="produkt" role="dialog" aria-labelledby="p-name" aria-hidden="true">
+        <button class="zu" id="p-zu" aria-label="Schließen">×</button>
+        <small id="p-art"></small><h3 id="p-name"></h3>
+        <div class="preis" id="p-preis"></div><div class="h" id="p-haendler"></div>
+        <a class="pill dark" id="p-link" aria-disabled="true">Beispielprodukt</a>
+        <p class="bsp">Preis zur Orientierung. Echte Produkte folgen.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5) Baustelle wird zur Wohnung: gleiche Kamera, sechs Bauphasen, beim Scrollen überblendet -->
+<section class="bauphasen" id="gewerke"><div class="pin shell">
+  <div class="bp-text">
+    <span class="eyebrow">Eigene Handwerker · ein Ansprechpartner</span>
+    <h2 class="h2">Eine Wohnung. Alle Gewerke. Ein Team.</h2>
+    <ol class="bp-liste" id="bp-liste">
+      <li><b>Abbruch &amp; Entkernung</b><span>Alte Beläge, Wände und Leitungen raus – sauber entsorgt.</span></li>
+      <li><b>Elektrik &amp; Leitungen</b><span>Leitungen, Dosen und Anschlüsse genau dort, wo Ihre Möbel stehen werden.</span></li>
+      <li><b>Trockenbau &amp; Spachteln</b><span>Gerade Wände, neue Raumaufteilung, glatte Flächen.</span></li>
+      <li><b>Malerarbeiten</b><span>Farben, die zu Licht und Einrichtung passen.</span></li>
+      <li><b>Boden</b><span>Parkett, Vinyl oder Fliesen – inklusive Sockelleisten.</span></li>
+      <li><b>Fertig eingerichtet</b><span>Möbel geliefert und aufgebaut – Sie ziehen ein.</span></li>
+    </ol>
+    <div class="bp-fortschritt"><i id="bp-balken"></i></div>
+  </div>
+  <div class="bp-bild" id="bp-bild">
+    <img src="img/bau_1.webp" alt="Wohnzimmer nach Abbruch und Entkernung: nackte Betonwände, Schutt auf dem Estrich" class="on" width="1280" height="720">
+    <img src="img/bau_2.webp" alt="Derselbe Raum mit neu verlegten Leerrohren und Steckdosen" loading="lazy" width="1280" height="720">
+    <img src="img/bau_3.webp" alt="Derselbe Raum mit gespachtelten grauen Wänden" loading="lazy" width="1280" height="720">
+    <img src="img/bau_4.webp" alt="Derselbe Raum mit fertig gestrichenen weißen Wänden" loading="lazy" width="1280" height="720">
+    <img src="img/bau_5.webp" alt="Derselbe Raum mit neuem Holzboden und Sockelleisten" loading="lazy" width="1280" height="720">
+    <img src="img/raum_wohnzimmer.webp" alt="Das fertig eingerichtete Wohnzimmer im warmen Abendlicht" loading="lazy" width="1600" height="900" class="bp-fertig">
+    <span class="bp-schritt" id="bp-schritt">1 / 6</span>
+  </div>
+</div></section>
+<!-- 6) Beispielprojekt -->
+<section class="rundgang" id="rundgang"><div class="shell">
+  <span class="eyebrow">Der Rundgang</span>
+  <h2 class="h2" style="margin-top:1rem">So sieht Ihre Planung aus, bevor der erste Handwerker kommt.</h2>
+  <p class="lead">Rund 25 Sekunden durch unsere 75-m²-Beispielwohnung: Flur, Wohnen und Kochen, Schlafen, Kinderzimmer und Bad, fotorealistisch im Abendlicht.</p>
+  <video class="rg-video" controls playsinline preload="none" poster="media/poster.jpg">
+    <source src="media/rundgang_logo_1080.mp4" type="video/mp4" media="(min-width: 1200px)">
+    <source src="media/rundgang_logo_720.webm" type="video/webm">
+    <source src="media/rundgang_logo_720.mp4" type="video/mp4">
+  </video>
+</div></section>
+
+<section class="projekt" id="projekt"><div class="shell">
+  <div class="kopf"><span class="eyebrow box">Beispielprojekt</span><h2 class="h2" style="text-align:center">3-Zimmer-Wohnung, 75 m²</h2></div>
+  <div class="karten">
+    <article class="reveal"><img src="img/raum_kueche_essen.webp" alt="Visualisierung der Küche mit Essbereich" loading="lazy" width="1600" height="900"><div class="meta">Küche &amp; Essen</div><div class="txt"><h3>Wohnküche</h3><p>Weiße Fronten, Arbeitsplatte anthrazit, Esstisch aus Eiche.</p></div></article>
+    <article class="reveal"><img src="img/raum_schlafzimmer.webp" alt="Visualisierung des Schlafzimmers mit Doppelbett" loading="lazy" width="1600" height="900"><div class="meta">Schlafen</div><div class="txt"><h3>Schlafzimmer</h3><p>Ruhig und hell, mit Platz für einen großen Kleiderschrank.</p></div></article>
+    <article class="reveal"><img src="img/grundriss.webp" alt="Grundriss der Beispielwohnung mit fünf Räumen" loading="lazy" style="object-fit:contain;background:#e9e7e3"><div class="meta">Grundriss</div><div class="txt"><h3>Vom Grundriss aus geplant</h3><p>Flur, Wohnen und Kochen, Schlafen, Kind, Bad.</p></div></article>
+  </div>
+</div></section>
+
+<!-- 7) Leistungen -->
+<section class="leistungen"><div class="shell">
+  <span class="eyebrow">Leistungen</span>
+  <h2 class="h2" style="margin-top:1.25rem">Was wir für Sie übernehmen</h2>
+  <ul class="zeilen">
+    <li><div class="z"><span class="nr">01</span><h3>3D-Planung &amp; Visualisierung</h3><p>Maßstabsgetreues Modell, Ansichten zu jeder Tageszeit, Rundgang.</p></div></li>
+    <li><div class="z"><span class="nr">02</span><h3>Einrichtung nach Stil &amp; Budget</h3><p>Möbel verschiedener Händler, Einkaufsliste mit Links.</p></div></li>
+    <li><div class="z"><span class="nr">03</span><h3>Renovierung</h3><p>Abbruch, Elektrik, Trockenbau, Spachteln, Maler, Bodenbeläge.</p></div></li>
+    <li><div class="z"><span class="nr">04</span><h3>Bäder komplett</h3><p>Vom Rohbau bis zur fertigen Dusche.</p></div></li>
+    <li><div class="z"><span class="nr">05</span><h3>Möblierung &amp; Montage</h3><p>Lieferung koordinieren, aufbauen, fertig.</p></div></li>
+  </ul>
+</div></section>
+
+<!-- 8) Ablauf -->
+<section class="shell"><div class="dark-card ablauf">
+  <span class="eyebrow">Ablauf</span>
+  <h2 class="h2" style="margin-top:1rem">In vier Schritten zur fertigen Wohnung</h2>
+  <ol>
+    <li><h3>Grundriss senden</h3><p>Grundriss oder Maße, dazu Stil und Budget.</p></li>
+    <li><h3>3D-Planung &amp; Möbel</h3><p>Wir bauen Ihre Wohnung in 3D und wählen die Möbel aus.</p></li>
+    <li><h3>Rundgang &amp; Angebot</h3><p>Sie gehen virtuell durch, wir passen an und machen ein Angebot.</p></li>
+    <li><h3>Umsetzung</h3><p>Unser Team renoviert und richtet ein – schlüsselfertig.</p></li>
+  </ol>
+</div></section>
+
+<!-- 9) Pakete -->
+<section class="pakete" id="pakete"><div class="shell">
+  <span class="eyebrow">Preise</span>
+  <h2 class="h2" style="margin-top:1.25rem">Starten Sie mit einer kostenlosen Vorschau</h2>
+  <div class="paket-grid vier">
+    <div class="paket reveal"><h3>3D-Vorschau</h3><div class="preis">kostenlos</div>
+      <ul><li>1 Raum als 3D-Modell</li><li>1 Bild</li><li>Unverbindlich</li></ul>
+      <a class="pill dark" href="#anfrage">Vorschau anfragen</a></div>
+    <div class="paket reveal"><h3>Raum Basis</h3><div class="preis">390 € <small>pro Raum</small></div>
+      <ul><li>3D-Planung des Raums</li><li>3 realistische Bilder</li><li>Einkaufsliste mit Links</li><li>2 Änderungsrunden</li></ul>
+      <a class="pill dark" href="#anfrage">Raum planen lassen</a></div>
+    <div class="paket haupt reveal"><h3>Raum Premium</h3><div class="preis">590 € <small>pro Raum</small></div>
+      <ul><li>2 Entwürfe zur Auswahl</li><li>Mehr realistische Bilder</li><li>Einkaufsliste mit Links</li><li>3 Änderungsrunden</li></ul>
+      <a class="pill accent" href="#anfrage">Premium anfragen</a></div>
+    <div class="paket reveal"><h3>Ganze Wohnung</h3><div class="preis">ab 1.190 € <small>bis 3 Zimmer</small></div>
+      <ul><li>Alle Räume in 3D</li><li>Jeder weitere Raum +290 €</li><li>Einkaufsliste mit Links</li></ul>
+      <a class="pill dark" href="#anfrage">Wohnung planen lassen</a></div>
+  </div>
+  <div class="komplett reveal">
+    <div>
+      <h3>Planung + Renovierung + Einrichtung</h3>
+      <p class="preis">nach Angebot</p>
+      <p class="anrechnung">Beauftragen Sie uns mit der Renovierung, rechnen wir die Planungskosten <strong>voll an</strong>.</p>
+    </div>
+    <div class="extra"><span>Extra: Rundgang-Video</span><b>ab 290 €</b></div>
+    <a class="pill accent" href="#anfrage">Projekt besprechen</a>
+  </div>
+  <div class="komplett beratung reveal">
+    <div>
+      <h3>Persönliche Beratung mit unserer Homestagerin</h3>
+      <p class="preis">nach Angebot</p>
+      <p class="anrechnung">Einrichtung, Farben und Materialien – vor Ort bei Ihnen oder per Video. Mit Mustern zum Anfassen, abgestimmt auf Ihre 3D-Planung. Ihre Ansprechpartnerin ist unsere Homestagerin.</p>
+    </div>
+    <a class="pill accent" href="#anfrage" id="beratung-button">Beratung anfragen</a>
+  </div>
+  <p class="mwst">Alle Preise sind Endpreise inkl. 19 % MwSt. Für Büros, Praxen, Läden sowie Makler und Bauträger erstellen wir ein individuelles Angebot.</p>
+</div></section>
+<!-- Über uns -->
+<section class="ueber" id="ueber"><div class="shell ueber-grid">
+  <figure class="ueber-bild"><img src="img/raum_wohnzimmer_sofa.webp" alt="Sofaecke aus unserem 3D-Beispielprojekt" loading="lazy" width="1600" height="900"></figure>
+  <div>
+    <span class="eyebrow">Über uns</span>
+    <h2 class="h2" style="margin-top:1rem">Wer hinter StayBaran steckt</h2>
+    <p class="lead">StayBaran ist ein Generalunternehmer für Renovierung und Innenausbau aus Bochum. Inhaber ist Baran Sarikaya.</p>
+    <p class="lead">Wir übernehmen Planung, 3D-Visualisierung, Einrichtung und Umsetzung aus einer Hand – mit eigenen Handwerkern, in Bochum und im Ruhrgebiet. So haben Sie vom ersten Grundriss bis zum Einzug einen Ansprechpartner.</p>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="faq" id="faq"><div class="shell">
+  <span class="eyebrow">Häufige Fragen</span>
+  <h2 class="h2" style="margin-top:1rem">Gut zu wissen</h2>
+  <div class="faq-liste">
+    <details><summary>Was kostet eine Renovierung oder die 3D-Planung?</summary><p>Die erste 3D-Vorschau eines Raums ist kostenlos. Die Einrichtungsplanung kostet 390 € pro Raum (Basis) bzw. 590 € (Premium), eine ganze Wohnung bis 3 Zimmer ab 1.190 € – alle Preise inkl. 19 % MwSt. Bei Beauftragung der Renovierung rechnen wir die Planungskosten voll an. Renovierungen kalkulieren wir nach Besichtigung als Angebot, weil Größe, Zustand und Wünsche sehr unterschiedlich sind.</p></details>
+    <details><summary>Wie lange dauert es?</summary><p>Das hängt vom Umfang ab – von einem einzelnen Raum bis zur ganzen Wohnung. Den Zeitplan für Planung und Renovierung nennen wir Ihnen im Angebot.</p></details>
+    <details><summary>Kann ich während der Renovierung in der Wohnung wohnen?</summary><p>Das hängt vom Umfang der Arbeiten ab. Wir klären es gemeinsam beim Vor-Ort-Termin und planen die Reihenfolge so, dass es für Sie passt.</p></details>
+    <details><summary>Muss ich die Möbel über euch kaufen?</summary><p>Nein. Sie erhalten eine Einkaufsliste mit Links und bestellen selbst direkt beim jeweiligen Shop. Auf Wunsch übernehmen wir Aufbau und Montage.</p></details>
+    <details><summary>Plant ihr auch Büros, Praxen und Läden?</summary><p>Ja. Wir planen Gewerberäume in 3D, stimmen Einrichtung und Abläufe ab und bauen um – auf Wunsch in Abschnitten oder außerhalb der Öffnungszeiten, damit der Betrieb möglichst weiterläuft. Preise nach Angebot.</p></details>
+    <details><summary>Arbeitet ihr mit Maklern und Bauträgern zusammen?</summary><p>Ja. Wir erstellen fotorealistische Bilder, 3D-Rundgänge und virtuelle Einrichtungen leerer Räume, damit sich Objekte schneller verkaufen oder vermieten lassen. Für regelmäßige Zusammenarbeit bieten wir Partnerkonditionen an – sprechen Sie uns an. Preise nach Angebot.</p></details>
+    <details><summary>In welchen Gebieten seid ihr tätig?</summary><p>In Bochum und im Ruhrgebiet, unter anderem in Essen, Dortmund, Herne, Gelsenkirchen, Witten und Hattingen.</p></details>
+  </div>
+</div></section>
+</main>
+
+<!-- 10) Anfrage + Fuß -->
+<footer class="fuss" id="anfrage">
+  <div class="shell anfrage">
+    <div>
+      <span class="logo-plakette"><img class="logo-gross" src="img/logo-original.webp" alt="StayBaran" width="150" height="100"></span>
+      <span class="eyebrow">Anfrage</span>
+      <h2 class="h2" style="margin-top:1rem">Ihre kostenlose 3D-Vorschau</h2>
+      <p class="lead">Grundriss, Stil, Budget – mehr brauchen wir für den Anfang nicht.</p>
+      <div class="kontakt">
+        <span>E-Mail: <a href="mailto:info@staybaran.de">info@staybaran.de</a></span>
+        <span>Telefon: <a href="tel:+4915168100050">0151 68100050</a></span>
+        <span>StayBaran · Bochum</span>
+      </div>
+    </div>
+    <form id="formular" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+      <label>Art des Projekts<select name="projekt" id="f-projekt"><option>Wohnung</option><option>Haus</option><option>Büro, Praxis &amp; Laden</option><option>Makler &amp; Bauträger</option><option>Beratung mit Homestagerin</option><option>Home Staging</option><option>Komplettrenovierung</option><option>Bad</option><option>Einrichtung</option><option>3D-Planung</option></select></label>
+      <label>Wohnfläche (m²)<input name="flaeche" type="number" min="1" inputmode="numeric"></label>
+      <label>Ort<input name="ort" autocomplete="address-level2" placeholder="z. B. Bochum"></label>
+      <label>Wunschtermin<input name="termin" type="month"></label>
+      <label>Stil<select name="stil" id="f-stil"><option>Skandinavisch</option><option>Modern</option><option>Landhaus</option><option>Industrial</option><option>Noch offen</option></select></label>
+      <label class="voll">Budget-Rahmen: <b id="f-budget-out">25.000 €</b><input name="budget" type="range" min="5000" max="150000" step="5000" value="25000" id="f-budget"></label>
+      <label class="voll">Nachricht<textarea name="nachricht" id="f-nachricht" placeholder="Welche Räume? Was soll passieren?"></textarea></label>
+      <p class="voll hinweis">Fotos oder Grundriss? Hängen Sie sie einfach an die E-Mail an, die sich beim Absenden öffnet.</p>
+      <label class="voll check"><input type="checkbox" name="datenschutz" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
+      <button class="pill accent" type="submit">Anfrage als E-Mail öffnen <svg class="icon"><use href="#pfeil"/></svg></button>
+      <p class="hinweis">Anfrage bitte per E-Mail an <a href="mailto:info@staybaran.de">info@staybaran.de</a> oder telefonisch unter <a href="tel:+4915168100050">0151 68100050</a>. Der Knopf öffnet Ihr E-Mail-Programm mit Ihren Angaben – gesendet wird erst, wenn Sie dort auf Senden tippen.</p>
+      <p class="meldung" id="meldung" role="status"></p>
+    </form>
+  </div>
+  <div class="shell watermark" aria-hidden="true">STAYBARAN</div>
+  <div class="shell fuss-unten">
+    <div class="fuss-marke"><span class="logo-plakette"><img class="logo" src="img/logo-original.webp" alt="StayBaran" width="96" height="64"></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <span>StayBaran · Bochum</span>
+  </div>
+</footer>
+
+<nav class="mobil-leiste" aria-label="Schnellkontakt"><a href="tel:+4915168100050">Anrufen</a><a href="#anfrage" class="haupt">Anfrage</a></nav>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
