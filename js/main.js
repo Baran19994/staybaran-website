@@ -105,20 +105,33 @@ const vg = $("#vg"), vv = $("#vg-vorher"), vgr = $("#vg-griff");
 const setzeVG = () => { vv.style.clipPath = `inset(0 ${100 - vg.value}% 0 0)`; vgr.style.left = vg.value + "%"; };
 vg.oninput = setzeVG; setzeVG();
 
-/* 10) Formular: überträgt selbst nichts, öffnet eine vorbereitete E-Mail */
+/* 10) Formular: sendet die Anfrage über FormSubmit direkt an info@staybaran.de */
 const fb = $("#f-budget"), fbo = $("#f-budget-out");
 const zfb = () => fbo.textContent = (fb.value >= 150000 ? "ab " : "") + eur.format(fb.value);
 fb.oninput = zfb; zfb();
-$("#formular").addEventListener("submit", (e) => {
-  e.preventDefault();   // shortcut: mailto statt Formular-Dienst, bis einer angebunden ist
-  const f = e.target, m = $("#meldung"), fehlt = [...f.querySelectorAll("[required]")].filter((x) => x.type === "checkbox" ? !x.checked : !x.value.trim());
+$("#formular").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, m = $("#meldung"), knopf = f.querySelector("button[type=submit]"), fehlt = [...f.querySelectorAll("[required]")].filter((x) => x.type === "checkbox" ? !x.checked : !x.value.trim());
   m.classList.add("zeigen");
   if (fehlt.length) { m.textContent = "Bitte Name und E-Mail ausfüllen und der Datenschutzerklärung zustimmen."; fehlt[0].focus(); return; }
-  const d = new FormData(f), z = [["Name", "name"], ["E-Mail", "email"], ["Telefon", "telefon"], ["Art des Projekts", "projekt"], ["Wohnfläche (m²)", "flaeche"], ["Ort", "ort"], ["Wunschtermin", "termin"], ["Stil", "stil"]]
-    .map(([l, k]) => [l, String(d.get(k) || "").trim()]).filter(([, v]) => v).map(([l, v]) => `${l}: ${v}`);
-  z.push(`Budget-Rahmen: ${fbo.textContent}`, "", String(d.get("nachricht") || "").trim());
-  location.href = "mailto:info@staybaran.de?subject=" + encodeURIComponent("Anfrage über staybaran.de – " + d.get("projekt")) + "&body=" + encodeURIComponent(z.join("\n").trim());
-  m.textContent = "Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage – bitte dort noch auf Senden tippen. Falls sich nichts öffnet: info@staybaran.de oder 0151 68100050.";
+  const d = new FormData(f);
+  if (String(d.get("_honey") || "")) return;   // Spam-Falle: echte Besucher sehen dieses Feld nicht
+  const daten = { _subject: "Anfrage über staybaran.de – " + d.get("projekt"), _template: "table", _captcha: "false" };
+  [["Name", "name"], ["E-Mail", "email"], ["Telefon", "telefon"], ["Art des Projekts", "projekt"], ["Wohnfläche (m²)", "flaeche"], ["Ort", "ort"], ["Wunschtermin", "termin"], ["Stil", "stil"], ["Nachricht", "nachricht"]]
+    .forEach(([l, k]) => { const v = String(d.get(k) || "").trim(); if (v) daten[l] = v; });
+  daten["Budget-Rahmen"] = fbo.textContent;
+  daten._replyto = String(d.get("email") || "").trim();
+  knopf.disabled = true; m.textContent = "Anfrage wird gesendet …";
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/info@staybaran.de", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(daten) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+    m.textContent = "Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns in der Regel noch am selben Tag. Fotos oder Grundriss gern per WhatsApp an 0151 68100050.";
+    f.reset(); zfb();
+    document.dispatchEvent(new CustomEvent("anfrage-gesendet"));
+  } catch (err) {
+    m.textContent = "Das Senden hat leider nicht geklappt. Bitte rufen Sie uns an (0151 68100050), schreiben Sie per WhatsApp oder an info@staybaran.de.";
+  } finally { knopf.disabled = false; }
 });
 
 /* Zielgruppen "Wofür planen Sie?": Tab wechselt Text, Bild und Anfrage-Vorauswahl */
