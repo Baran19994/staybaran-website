@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"StayBaran","url":"https://staybaran.de/","logo":"https://staybaran.de/img/logo-original.png","image":"https://staybaran.de/img/og.jpg","telephone":"+49 151 68100050","email":"info@staybaran.de","address":{"@type":"PostalAddress","streetAddress":"ABC-Straße 5","postalCode":"44787","addressLocality":"Bochum","addressCountry":"DE"},"areaServed":["Bochum","Essen","Dortmund","Herne","Gelsenkirchen","Witten","Hattingen"]}</script>
 <meta name="theme-color" content="#04202f">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="img/favicon-180.png">
-<link rel="stylesheet" href="css/style.css?v=52">
+<link rel="stylesheet" href="css/style.css?v=53">
 <script type="importmap">{"imports":{"three":"./js/vendor/three/build/three.module.js","three/addons/":"./js/vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
@@ -284,6 +284,7 @@
       <div class="kontakt">
         <span>E-Mail: <a href="mailto:info@staybaran.de">info@staybaran.de</a></span>
         <span>Telefon: <a href="tel:+4915168100050">0151 68100050</a></span>
+        <span>WhatsApp: <a href="https://wa.me/4915168100050?text=Hallo%20StayBaran%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20kostenlose%203D-Vorschau." rel="noopener">0151 68100050</a></span>
         <span>StayBaran · Bochum</span>
       </div>
     </div>
@@ -298,21 +299,23 @@
       <label>Stil<select name="stil" id="f-stil"><option>Skandinavisch</option><option>Modern</option><option>Landhaus</option><option>Industrial</option><option>Noch offen</option></select></label>
       <label class="voll">Budget-Rahmen: <b id="f-budget-out">25.000 €</b><input name="budget" type="range" min="5000" max="150000" step="5000" value="25000" id="f-budget"></label>
       <label class="voll">Nachricht<textarea name="nachricht" id="f-nachricht" placeholder="Welche Räume? Was soll passieren?"></textarea></label>
-      <p class="voll hinweis">Fotos oder Grundriss? Hängen Sie sie einfach an die E-Mail an, die sich beim Absenden öffnet.</p>
+      <p class="voll hinweis">Fotos oder Grundriss? Schicken Sie sie nach der Anfrage einfach per WhatsApp an 0151 68100050.</p>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="voll check"><input type="checkbox" name="datenschutz" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden.</span></label>
-      <button class="pill accent" type="submit">Anfrage als E-Mail öffnen <svg class="icon"><use href="#pfeil"/></svg></button>
-      <p class="hinweis">Anfrage bitte per E-Mail an <a href="mailto:info@staybaran.de">info@staybaran.de</a> oder telefonisch unter <a href="tel:+4915168100050">0151 68100050</a>. Der Knopf öffnet Ihr E-Mail-Programm mit Ihren Angaben – gesendet wird erst, wenn Sie dort auf Senden tippen.</p>
+      <button class="pill accent" type="submit">Anfrage senden <svg class="icon"><use href="#pfeil"/></svg></button>
+      <p class="hinweis">Lieber direkt? Telefon <a href="tel:+4915168100050">0151 68100050</a>, WhatsApp oder E-Mail an <a href="mailto:info@staybaran.de">info@staybaran.de</a>.</p>
       <p class="meldung" id="meldung" role="status"></p>
     </form>
   </div>
   <div class="shell watermark" aria-hidden="true">STAYBARAN</div>
   <div class="shell fuss-unten">
-    <div class="fuss-marke"><span class="logo-plakette"><img class="logo" src="img/logo-original.webp" alt="StayBaran" width="96" height="64"></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    <div class="fuss-marke"><span class="logo-plakette"><img class="logo" src="img/logo-original.webp" alt="StayBaran" width="96" height="64"></span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#" data-cookie-einstellungen>Cookie-Einstellungen</a></div>
     <span>StayBaran · Bochum</span>
   </div>
 </footer>
 
-<nav class="mobil-leiste" aria-label="Schnellkontakt"><a href="tel:+4915168100050">Anrufen</a><a href="#anfrage" class="haupt">Anfrage</a></nav>
-<script type="module" src="js/main.js"></script>
+<nav class="mobil-leiste" aria-label="Schnellkontakt"><a href="tel:+4915168100050">Anrufen</a><a href="https://wa.me/4915168100050?text=Hallo%20StayBaran%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20kostenlose%203D-Vorschau." rel="noopener">WhatsApp</a><a href="#anfrage" class="haupt">Anfrage</a></nav>
+<script type="module" src="js/main.js?v=53"></script>
+<script src="js/werbemessung.js" defer></script>
 </body>
 </html>
