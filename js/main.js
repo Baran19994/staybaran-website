@@ -177,4 +177,4 @@ zgTabs.forEach((t, i) => {
 });
 function zgAusHash() { const m = location.hash.match(/^#zg-(\w+)/); if (m && ZG[m[1]]) { zeigeZG(m[1]); $("#leistungen").scrollIntoView(); } }
 addEventListener("hashchange", zgAusHash);
-zeigeZG("wohnung"); zgAusHash();$("#beratung-button").onclick = () => { $("#f-projekt").value = "Beratung mit Homestagerin"; };
+zeigeZG("wohnung"); zgAusHash();document.querySelectorAll("#beratung-button, [data-beratung]").forEach((b) => b.onclick = () => { $("#f-projekt").value = "Beratung mit Homestagerin"; });
