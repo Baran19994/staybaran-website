@@ -91,7 +91,7 @@ export function start(state) {
   function zeige(m) {
     const kat = KAT[m.name], p = state.wahl[kat];
     if (!p) return;
-    $("p-art").textContent = ART[kat]; $("p-name").textContent = p.name; $("p-preis").textContent = eur.format(p.preis_eur);
+    $("p-art").textContent = ART[kat]; $("p-name").textContent = p.name; $("p-preis").textContent = eur.format(state.betrag ? Math.round(state.betrag[kat] / ({ stuhl: 4, nachttisch: 2 }[kat] || 1)) : p.preis_eur);
     $("p-haendler").textContent = p.haendler === "BEISPIEL" ? "" : "Händler: " + p.haendler;
     const l = $("p-link");
     if (p.link) { l.href = p.link; l.target = "_blank"; l.rel = "sponsored noopener"; l.removeAttribute("aria-disabled"); l.textContent = "Zum Produkt"; }

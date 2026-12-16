@@ -56,18 +56,27 @@ export function auswahl(stil, budget) {
 console.assert(auswahl("modern", 1e6).wahl.sofa.stil === "modern", "Stilwahl");
 console.assert(auswahl("modern", 1000).summe === Object.keys(MENGE).reduce((s, k) => s + Math.min(...KATALOG.filter(p => p.kategorie === k).map(p => p.preis_eur)) * MENGE[k], 0), "Budget-Tausch");
 
+// Budget auf die Möbel verteilen: Anteile nach den Beispielpreisen des Stils, auf 10 € gerundet, Summe = Budget
+export function aufteilen(wahl, budget) {
+  const ks = Object.keys(wahl), basis = ks.reduce((s, k) => s + wahl[k].preis_eur * MENGE[k], 0), b = {};
+  let rest = budget;
+  ks.forEach((k, i) => { b[k] = i === ks.length - 1 ? rest : Math.round(budget * wahl[k].preis_eur * MENGE[k] / basis / 10) * 10; rest -= b[k]; });
+  return b;
+}
+console.assert(Object.values(aufteilen(auswahl("modern", 5000).wahl, 5000)).reduce((a, c) => a + c, 0) === 5000, "Aufteilung");
+
 const STIMMUNG = { skandinavisch: "Skandinavisch – hell, ruhig, aufgeräumt.", modern: "Modern – klar, dunkel, elegant.",
   landhaus: "Landhaus – warm, natürlich, zum Ankommen.", industrial: "Industrial – kernig, ehrlich, mit Charakter." };
 const state = { stil: "skandinavisch", budget: 5000, wahl: {}, horcher: [] };
 function aktualisieren() {
   const { wahl, summe } = auswahl(state.stil, state.budget);
   state.wahl = wahl;
+  state.betrag = aufteilen(wahl, state.budget);
   $("#stil-stimmung").textContent = STIMMUNG[state.stil];
   $("#budget-out").textContent = eur.format(state.budget);
-  $("#liste").innerHTML = Object.entries(wahl).map(([k, p]) => `<li><span>${MENGE[k] > 1 ? MENGE[k] + "× " : ""}${NAMEN[k]}</span><span>${eur.format(p.preis_eur * MENGE[k])}</span></li>`).join("");
-  $("#summe").textContent = eur.format(summe);
-  const ok = summe <= state.budget;
-  $("#summe-status").innerHTML = ok ? '<span class="ok">im Budget</span>' : '<span class="ueber">über Budget – günstigste Auswahl</span>';
+  $("#liste").innerHTML = Object.keys(wahl).map((k) => `<li><span>${MENGE[k] > 1 ? MENGE[k] + "× " : ""}${NAMEN[k]}</span><span>${eur.format(state.betrag[k])}</span></li>`).join("");
+  $("#summe").textContent = eur.format(state.budget);
+  $("#summe-status").innerHTML = '<span class="ok">Beispiel-Aufteilung</span>';
   state.horcher.forEach((f) => f(state));
 }
 document.querySelectorAll(".stile button").forEach((b) => b.onclick = () => {
