@@ -571,3 +571,7 @@ form .voll.hinweis{margin:0}
 .buchen{margin-top:1.5rem;display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#04202f;color:#fff;border-radius:var(--r-card);padding:1.75rem 2rem}
 .buchen h3{font-size:1.375rem;font-weight:600}.buchen p{color:rgba(255,255,255,.75);margin-top:.35rem;max-width:44ch}
 .buchen-knoepfe{display:flex;gap:.75rem;flex-wrap:wrap}.buchen .pill.dark{background:#fff;color:#04202f}
+
+/* Slogan im ersten Bild */
+.hv-text .slogan{display:inline-flex;align-items:center;gap:.6rem;font-size:clamp(1rem,1.6vw,1.25rem);font-weight:600;letter-spacing:.01em;color:#fff;background:rgba(4,32,47,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.45rem 1.1rem;max-width:none}
+.hv-text .slogan::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:#1f7a5c}
