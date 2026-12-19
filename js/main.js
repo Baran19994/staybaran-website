@@ -131,10 +131,14 @@ $("#formular").addEventListener("submit", async (e) => {
   daten["Budget-Rahmen"] = fbo.textContent;
   daten._replyto = String(d.get("email") || "").trim();
   knopf.disabled = true; m.textContent = "Anfrage wird gesendet …";
+  // Zusätzlich direkt ins StayBaran Studio (landet dort als „Neue Anfrage“)
+  const studio = fetch("https://jypzfgiiqywfuuvcfbwj.supabase.co/functions/v1/anfrage", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
+    body: JSON.stringify({ name: d.get("name"), email: d.get("email"), telefon: d.get("telefon"), projekt: d.get("projekt"), flaeche: d.get("flaeche"), ort: d.get("ort"), termin: d.get("termin"), stil: d.get("stil"), budget: fbo.textContent, nachricht: d.get("nachricht"), datenschutz: true, _honey: d.get("_honey") || "" }) })
+    .then((r) => r.ok).catch(() => false);
   try {
-    const r = await fetch("https://formsubmit.co/ajax/info@staybaran.de", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(daten) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+    const mail = await fetch("https://formsubmit.co/ajax/info@staybaran.de", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(daten) })
+      .then(async (r) => { const j = await r.json().catch(() => ({})); return r.ok && String(j.success) !== "false"; }).catch(() => false);
+    if (!mail && !(await studio)) throw new Error("nicht gesendet");
     m.textContent = "Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns in der Regel noch am selben Tag. Fotos oder Grundriss gern per WhatsApp an 0151 68100050.";
     f.reset(); zfb();
     document.dispatchEvent(new CustomEvent("anfrage-gesendet"));
